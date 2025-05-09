@@ -16,8 +16,9 @@ void statistics(struct image* img) {
     /* implement and use the function:
      * `image_brightness`
      */
-    NOT_IMPLEMENTED;
-    UNUSED(img);
+    printf("width: %u\n", img->w);
+    printf("height: %u\n", img->h);
+    printf("brightness: %u\n", image_brightness(img));
 }
 
 /**
