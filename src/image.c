@@ -102,7 +102,7 @@ void image_write_to_file(struct image* img, const char* filename) {
 uint8_t image_brightness(struct image* img) {
     // TODO implement (assignment 3.1)
     int brit = 0;
-    for (int i = 0; i <= ((img->w) * (img->h)); i++) {
+    for (int i = 0; i < ((img->w) * (img->h)); i++) {
         int eachpix =
             (img->pixels[i].r + img->pixels[i].g + img->pixels[i].b) / 3;
         brit = brit + eachpix;
