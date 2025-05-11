@@ -17,9 +17,11 @@ uint32_t min(uint32_t a, uint32_t b) { return a < b ? a : b; }
  * */
 inline uint32_t diff_color(struct pixel const a, struct pixel const b) {
     // TODO implement (assignment 3.2)
-    NOT_IMPLEMENTED;
-    UNUSED(a);
-    UNUSED(b);
+    int x = ((a.r) - (b.r)) * ((a.r) - (b.r));
+    int y = ((a.g) - (b.g)) * ((a.g) - (b.g));
+    int z = ((a.b) - (b.b)) * ((a.b) - (b.b));
+    int difcolor = x + y + z;
+    return (uint32_t)difcolor;
 }
 
 /**
@@ -37,10 +39,47 @@ inline uint32_t diff_color(struct pixel const a, struct pixel const b) {
 void calculate_energy(uint32_t* const energy, struct image* const img,
                       int const w) {
     // TODO implement (assignment 3.2)
-    NOT_IMPLEMENTED;
-    UNUSED(energy);
-    UNUSED(img);
-    UNUSED(w);
+    uint32_t locen = 0;
+    for (int x = 0; x < w; x++) {
+        for (int y = 0; y < img->h; y++) {
+            if (x == 0 && y == 0) {
+                locen = 0;
+            } else if (y == 0) {
+                locen = diff_color(img->pixels[yx_index(y, x, w)],
+                                   img->pixels[yx_index(y, x - 1, w)]);
+            } else if (x == 0) {
+                locen = diff_color(img->pixels[yx_index(y, x, w)],
+                                   img->pixels[yx_index(y - 1, x, w)]);
+            } else {
+                locen = diff_color(img->pixels[yx_index(y, x, w)],
+                                   img->pixels[yx_index(y - 1, x, w)]) +
+                        diff_color(img->pixels[yx_index(y, x, w)],
+                                   img->pixels[yx_index(y, x - 1, w)]);
+            }
+            energy[yx_index(y, x, w)] = locen;
+        }
+    }
+    for (int x = 0; x < w; x++) {
+        for (int y = 0; y < img->h; y++) {
+            uint32_t locen = energy[yx_index(y, x, w)];
+            uint32_t minindex;
+            if (y == 0) {
+                minindex = 0;
+            } else if (x == 0) {
+                minindex = min(energy[yx_index(y - 1, x, w)],
+                               energy[yx_index(y - 1, x + 1, w)]);
+            } else if (x == w - 1) {
+                minindex = min(energy[yx_index(y - 1, x - 1, w)],
+                               energy[yx_index(y - 1, x, w)]);
+            } else {
+                minindex = min(min(energy[yx_index(y - 1, x, w)],
+                                   energy[yx_index(y - 1, x + 1, w)]),
+                               energy[yx_index(y - 1, x - 1, w)]);
+            }
+
+            energy[yx_index(y, x, w)] = locen + minindex;
+        }
+    }
 }
 
 /**
