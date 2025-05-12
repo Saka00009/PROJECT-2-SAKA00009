@@ -93,13 +93,22 @@ void calculate_energy(uint32_t* const energy, struct image* const img,
 int calculate_min_energy_column(uint32_t const* const energy, int const w0,
                                 int const w, int const h) {
     // TODO implement (assignment 3.2)
-    NOT_IMPLEMENTED;
-    UNUSED(energy);
-    UNUSED(w0);
-    UNUSED(w);
-    UNUSED(h);
-}
+    uint32_t initial = energy[yx_index(h - 1, 0, w0)];
+    int index = 0;
+    for (int x = 0; x < w; x++) {
+        if (energy[yx_index(h - 1, x, w0)] < initial) {
+            index = x;
+            initial = energy[yx_index(h - 1, x, w0)];
 
+        } else if (energy[yx_index(h - 1, x, w0)] == initial) {
+            index = index;
+            initial = energy[yx_index(h - 1, x, w0)];
+        } else {
+            index = index;
+        }
+    }
+    return index;
+}
 /**
  * Calculate the optimal path (i.e. least energy), according to the energy
  * entries in @p `energy` up to (excluding) column @p `w`. The path is stored in
