@@ -101,10 +101,10 @@ int calculate_min_energy_column(uint32_t const* const energy, int const w0,
             initial = energy[yx_index(h - 1, x, w0)];
 
         } else if (energy[yx_index(h - 1, x, w0)] == initial) {
-            index = index;
+            index;
             initial = energy[yx_index(h - 1, x, w0)];
         } else {
-            index = index;
+            index;
         }
     }
     return index;
@@ -121,11 +121,22 @@ void calculate_optimal_path(uint32_t const* const energy, int const w0,
                             int const w, int const h, int x,
                             uint32_t* const seam) {
     // TODO implement (assignment 3.2)
-    NOT_IMPLEMENTED;
-    UNUSED(energy);
-    UNUSED(w0);
-    UNUSED(w);
-    UNUSED(h);
-    UNUSED(x);
-    UNUSED(seam);
+    seam[h - 1] = x;
+
+    for (int a = h - 2; a >= 0; a--) {
+        int newindex = x;
+        uint32_t p = energy[yx_index(a, x, w0)];
+        uint32_t q = energy[yx_index(a, x - 1, w0)];
+        uint32_t r = energy[yx_index(a, x + 1, w0)];
+
+        if (p <= q && p <= r) {
+            newindex = x;
+        } else if (x - 1 > 0 && q <= r && q < p) {
+            newindex = x - 1;
+        } else if (x + 1 < w - 1 && r < q && r < p) {
+            newindex = x + 1;
+        }
+        seam[a] = newindex;
+        x = newindex;
+    }
 }
