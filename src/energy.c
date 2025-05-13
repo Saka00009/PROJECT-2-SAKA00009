@@ -125,17 +125,40 @@ void calculate_optimal_path(uint32_t const* const energy, int const w0,
 
     for (int a = h - 2; a >= 0; a--) {
         int newindex = x;
-        uint32_t p = energy[yx_index(a, x, w0)];
-        uint32_t q = energy[yx_index(a, x - 1, w0)];
-        uint32_t r = energy[yx_index(a, x + 1, w0)];
 
-        if (p <= q && p <= r) {
-            newindex = x;
-        } else if (x - 1 > 0 && q <= r && q < p) {
-            newindex = x - 1;
-        } else if (x + 1 < w - 1 && r < q && r < p) {
-            newindex = x + 1;
+        uint32_t p = energy[yx_index(a, x, w0)];
+        uint32_t q = 0;
+        uint32_t r = 0;
+
+        if (x - 1 >= 0 && x + 1 <= w - 1) {
+            q = energy[yx_index(a, x - 1, w0)];
+            r = energy[yx_index(a, x + 1, w0)];
+            if (q <= r && q < p) {
+                newindex = x - 1;
+
+            } else if (r < q && r < p) {
+                newindex = x + 1;
+            } else {
+                newindex = x;
+            }
+        } else if (x - 1 < 0 && x + 1 <= w - 1) {
+            r = energy[yx_index(a, x + 1, w0)];
+            if (p <= r) {
+                newindex = x;
+            } else {
+                newindex = x + 1;
+            }
         }
+
+        else if (x + 1 > w - 1 && x - 1 >= 0) {
+            q = energy[yx_index(a, x - 1, w0)];
+            if (p <= q) {
+                newindex = x;
+            } else {
+                newindex = x - 1;
+            }
+        }
+
         seam[a] = newindex;
         x = newindex;
     }
