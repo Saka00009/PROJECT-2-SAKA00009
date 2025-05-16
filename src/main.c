@@ -32,8 +32,16 @@ void find_print_min_path(struct image* img) {
      * - `calculate_optimal_path`
      * in `energy.c`
      */
-    NOT_IMPLEMENTED;
-    UNUSED(img);
+    uint32_t* energy = (uint32_t*)malloc((img->w * img->h) * sizeof(uint32_t));
+    uint32_t* seam = (uint32_t*)malloc(img->h * sizeof(uint32_t));
+    calculate_energy(energy, img, img->w);
+    int x = calculate_min_energy_column(energy, img->w, img->w, img->h);
+    calculate_optimal_path(energy, img->w, img->w, img->h, x, seam);
+    for (int i = 0; i < img->h; i++) {
+        printf("%u\n", seam[i]);
+    }
+    free(energy);
+    free(seam);
 }
 
 /**

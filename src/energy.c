@@ -101,10 +101,7 @@ int calculate_min_energy_column(uint32_t const* const energy, int const w0,
             initial = energy[yx_index(h - 1, x, w0)];
 
         } else if (energy[yx_index(h - 1, x, w0)] == initial) {
-            index;
             initial = energy[yx_index(h - 1, x, w0)];
-        } else {
-            index;
         }
     }
     return index;
