@@ -37,7 +37,7 @@ void find_print_min_path(struct image* img) {
     calculate_energy(energy, img, img->w);
     int x = calculate_min_energy_column(energy, img->w, img->w, img->h);
     calculate_optimal_path(energy, img->w, img->w, img->h, x, seam);
-    for (int i = 0; i < img->h; i++) {
+    for (int i = 0; i < (img->h); i++) {
         printf("%u\n", seam[i]);
     }
     free(energy);

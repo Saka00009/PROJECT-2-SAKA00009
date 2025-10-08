@@ -44,12 +44,12 @@ void calculate_energy(uint32_t* const energy, struct image* const img,
         for (int y = 0; y < img->h; y++) {
             if (x == 0 && y == 0) {
                 locen = 0;
-            } else if (y == 0) {
-                locen = diff_color(img->pixels[yx_index(y, x, w)],
-                                   img->pixels[yx_index(y, x - 1, w)]);
-            } else if (x == 0) {
+            } else if (y == 0 && x > 0) {
                 locen = diff_color(img->pixels[yx_index(y, x, w)],
                                    img->pixels[yx_index(y - 1, x, w)]);
+            } else if (x == 0 && y > 0) {
+                locen = diff_color(img->pixels[yx_index(y, x, w)],
+                                   img->pixels[yx_index(y, x - 1, w)]);
             } else {
                 locen = diff_color(img->pixels[yx_index(y, x, w)],
                                    img->pixels[yx_index(y - 1, x, w)]) +
@@ -101,13 +101,10 @@ int calculate_min_energy_column(uint32_t const* const energy, int const w0,
             initial = energy[yx_index(h - 1, x, w0)];
 
         } else if (energy[yx_index(h - 1, x, w0)] == initial) {
-            index;
             initial = energy[yx_index(h - 1, x, w0)];
-        } else {
-            index;
         }
+        return index;
     }
-    return index;
 }
 /**
  * Calculate the optimal path (i.e. least energy), according to the energy
